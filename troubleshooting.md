@@ -19,3 +19,15 @@ Additional observation: `target` folder does not exists inside dirhash folder
 Problem: maven project not setup
 
 Solution: install package with `cd dirhash; mvn package`
+
+___
+
+Error: `ImportError: No module named pyblake2`
+
+Additional observation: 
+
+* the module should be optional
+* it isn't thrown with run_tests.sh, only with run.sh
+* the import is actually successful, but the actual hashing is not 
+
+Quick solution: `pip uninstall pyblake2` (because it's optional to begin with, also python3.6+ doesn't has that issue, because blake is part of hashlib)

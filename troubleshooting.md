@@ -31,3 +31,14 @@ Additional observation:
 * the import is actually successful, but the actual hashing is not 
 
 Quick solution: `pip uninstall pyblake2` (because it's optional to begin with, also python3.6+ doesn't has that issue, because blake is part of hashlib)
+
+___ 
+
+Error: `java.lang.OutOfMemoryError: Java heap space`
+
+Additional observation: 
+
+* freezes
+* no output when 2> /dev/null
+
+solution: add ` --master yarn --deploy-mode client` to `spark-submit`
